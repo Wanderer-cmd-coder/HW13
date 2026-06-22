@@ -1,0 +1,18 @@
+import java.util.Objects;
+
+public class Address {
+    String country;
+    String city;
+
+    @Override
+    public boolean equals(Object o) {
+        if (o == null || getClass() != o.getClass()) return false;
+        Address address = (Address) o;
+        return Objects.equals(country, address.country) && Objects.equals(city, address.city);
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(country, city);
+    }
+}
